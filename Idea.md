@@ -4,7 +4,7 @@ The idea is that web services are FRP-like, so we should build a web server base
 
 POST to a URL
 
- (A)  <URL> : Event <JSON>
+    readPOST :: URL -> Fabric (Event Text)
 
 Now, this event can be turned into a Behavior.
 
@@ -19,5 +19,26 @@ This works by POST
 But we need to reply. **We're back to how we represent transactions in FRP!**
 
   Perhaps an event in the other direction?
+
+### Example : Reading a web page
+
+    writeURL :: URL -> Behaviour <Text> -> Fabric ()
+
+easy!
+
+### Example: Reading a file
+
+    readFile :: FileName -> Fabric (Behavior Text)
+
+### Example: Writing to a database
+
+    writeDB :: ???
+
+
+
+
+  
+
+
 
 
